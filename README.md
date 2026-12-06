@@ -1,4 +1,4 @@
-# CodeAlpha DevOps Internship Tasks
+# DevOps Project
 
 Completed DevOps internship tasks organized with **one branch per project** for clean inspection and submission. All tasks were built and verified using free, local/open-source tooling and GitHub Actions without paid cloud bills.
 
