@@ -1,7 +1,15 @@
-# CodeAlpha DevOps Internship Tasks
+# Task 4: Web Server using Docker
 
-This repository holds my completed tasks for the CodeAlpha DevOps internship, organized with one branch per project:
+## Overview
+Containerizes a static web server using `nginx:alpine`, custom HTML content, a container `HEALTHCHECK`, and a restart policy.
 
-- `task-4-docker-web-server` — Web Server using Docker
-- `task-3-gradle-java-app` — Java Application using Gradle & CI
-- `task-2-jenkins-remoting` — Jenkins Remoting Project
+## Build & Run
+docker build -t codealpha-web:1.0 .
+docker run -d --name codealpha-web -p 8080:80 --restart unless-stopped codealpha-web:1.0
+
+## Lifecycle & Troubleshooting Commands
+- `docker ps` — Check running containers and port mappings
+- `docker logs codealpha-web` — Inspect Nginx access/error logs
+- `docker inspect --format='{{.State.Health.Status}}' codealpha-web` — Check health status
+- `docker exec -it codealpha-web nginx -t` — Test Nginx configuration inside the container
+- `docker stop codealpha-web && docker rm codealpha-web` — Stop and remove container
