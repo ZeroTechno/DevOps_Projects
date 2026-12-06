@@ -1,0 +1,27 @@
+name: Gradle Java CI
+
+on:
+  push:
+    branches: [ "task-3-gradle-java-app" ]
+  pull_request:
+    branches: [ "main", "task-3-gradle-java-app" ]
+
+jobs:
+  build-and-test:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up JDK 17
+        uses: actions/setup-java@v4
+        with:
+          java-version: '17'
+          distribution: 'temurin'
+          cache: 'gradle'
+
+      - name: Set up Gradle
+        uses: gradle/gradle-build-action@v3
+
+      - name: Build and run tests
+        run: gradle clean build

@@ -1,7 +1,12 @@
-# CodeAlpha DevOps Internship Tasks
+# Task 3: Java Application using Gradle
 
-This repository holds my completed tasks for the CodeAlpha DevOps internship, organized with one branch per project:
+## Overview
+A Java 17 application managed with Gradle and JUnit 5, paired with an automated GitHub Actions CI pipeline.
 
-- `task-4-docker-web-server` — Web Server using Docker
-- `task-3-gradle-java-app` — Java Application using Gradle & CI
-- `task-2-jenkins-remoting` — Jenkins Remoting Project
+## Build, Test & Run Locally
+gradle clean test
+gradle clean build
+gradle run
+
+## CI/CD Pipeline
+Defined in `.github/workflows/gradle-ci.yml` — automatically sets up Temurin JDK 17, resolves dependencies, executes unit tests, and builds artifacts on GitHub Actions.
