@@ -4,8 +4,10 @@
 Containerizes a static web server using `nginx:alpine`, custom HTML content, a container `HEALTHCHECK`, and a restart policy.
 
 ## Build & Run
+```bash
 docker build -t codealpha-web:1.0 .
 docker run -d --name codealpha-web -p 8080:80 --restart unless-stopped codealpha-web:1.0
+```
 
 ## Lifecycle & Troubleshooting Commands
 - `docker ps` — Check running containers and port mappings
